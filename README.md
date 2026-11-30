@@ -116,5 +116,7 @@ starter; no third-party setup scripts were copied.
 Runtime selection is scoped to the current mise project. After installation,
 use `mise exec -- node --version` in this checkout, or activate mise in a shell
 with `eval "$(mise activate zsh)"`. Review existing nvm/fnm/Volta initialization
-before changing global runtime ownership. This starter does not edit your shell
-startup files or silently remove older runtime managers.
+before changing global runtime ownership. The macOS profile adds native mise activation blocks to zsh startup files for
+future terminals. It does not remove older runtime managers; review overlapping
+initialization before relying on global runtime selection. Open a new Terminal
+after bootstrap so the activation takes effect.

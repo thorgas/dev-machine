@@ -22,3 +22,6 @@ Fresh-Mac flow: `bootstrap.sh` now supplies mise and delegates Command Line Tool
 installation and repository checkout to native mise. Homebrew CLI is not a
 prerequisite. Tests cover missing/old/current mise, checksum rejection, unsupported
 hosts, and a no-side-effect outline. Actual clean-Mac installation remains untested.
+
+The macOS profile declares zsh activation and login-shell shims through native
+mise blocks so the installed runtime manager is available in future terminals.
