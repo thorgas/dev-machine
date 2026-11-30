@@ -14,26 +14,23 @@ Paste one command into Terminal on an Apple Silicon Mac:
 
 This **installs** the baseline: it reuses a compatible mise or downloads a pinned,
 checksum-verified release, asks mise to install missing Apple Command Line Tools
-(which include Git), then fetches this repo and applies `macos-mobile`. No manual
+(which include Git), installs the real Homebrew CLI if missing, then fetches this
+repo and applies `macos-mobile`. No manual
 Git, Homebrew, Node or Java installation is needed. It may ask for your Mac admin
 password or vendor interaction. It does not silently accept Apple/Android licenses.
-Homebrew's CLI is optional: mise installs the declared formulae and casks itself.
-Existing Homebrew remains compatible and is not removed.
+The bootstrap uses Homebrew's official installer and reuses an existing CLI.
+Mise and Homebrew can both manage installed packages.
 
 The initial script is fetched from public `main`; read
 [bootstrap.sh](bootstrap.sh) first or replace `main` in the URL with a reviewed
 commit. The binary checksum verifies the selected mise release, not this script.
 
-For a no-change outline, download the script and pass `--plan`. Once you have
-mise installed already, the native path is:
+For a no-change outline, download the script and pass `--plan`. Use the first-run
+command above even when mise is installed: it also ensures Homebrew is available.
+The Homebrew installer is fetched from the official `Homebrew/install` repository;
+it is not covered by the pinned mise binary checksum.
 
-```sh
-mise --yes bootstrap macos command-line-tools apply
-mise --yes -E macos,macos-mobile bootstrap --from https://github.com/thorgas/dev-machine.git --from-dir "$HOME/dev-machine"
-```
-
-The first command supplies Git even on a fresh Mac; the second fetches and applies
-the configuration. To inspect an existing checkout rather than installing:
+To inspect an existing checkout rather than installing:
 
 ```sh
 cd ~/dev-machine
@@ -128,11 +125,12 @@ The macOS profile adds `~/.local/bin` to PATH in `~/.zshenv` before the
 activation blocks run. Rerunning the first-run command fast-forwards its reused
 checkout so published setup fixes take effect (local changes are not discarded).
 
-To install another GUI app without the Homebrew CLI:
+To install another GUI app:
 
 ```sh
-mise --yes bootstrap packages use --global brew-cask:raycast
+brew install --cask raycast
 ```
 
-This records Raycast in your own global mise config. `brew` itself is not installed
-by this baseline; existing Homebrew installations remain usable.
+Homebrew shell setup is added to `~/.zprofile`. Open a new login terminal after
+bootstrap. To also record an app in your global mise config, use
+`mise --yes bootstrap packages use --global brew-cask:raycast`.

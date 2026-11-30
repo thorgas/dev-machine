@@ -15,6 +15,8 @@ printf '# existing user setting\n' > "$HOME/.zshenv"
 for run in 1 2; do
   "$MISE_BIN" --cd "$tmp/project" --yes bootstrap --only dotfiles,mise-shell-activate >/dev/null
 done
+grep -Fq '/opt/homebrew/bin/brew shellenv' "$HOME/.zprofile"
+[ "$(grep -c '/opt/homebrew/bin/brew shellenv' "$HOME/.zprofile")" -eq 1 ]
 grep -q '^# existing user setting$' "$HOME/.zshenv"
 [ "$(grep -c 'export PATH=' "$HOME/.zshenv")" -eq 1 ]
 # Stub activation's output while proving both startup blocks can resolve mise.

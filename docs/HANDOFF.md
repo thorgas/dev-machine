@@ -36,3 +36,13 @@ with --update. Homebrew CLI remains optional; documented mise Raycast install.
 Native integration: `bash tests/shell-startup.sh /path/to/mise` applies only
 dotfiles and shell activation in a temporary HOME twice, preserves user content,
 and checks fresh zsh lookup using a stub activation executable. Passed on macOS.
+
+Homebrew CLI is now installed by the first-run bootstrap after CLT and before
+package provisioning, using the official installer with NONINTERACTIVE=1 after
+interactive sudo authentication. Existing brew is reused. The macOS profile
+adds guarded /opt/homebrew/bin/brew shellenv to .zprofile; doctor checks brew.
+Mock tests cover install order, reuse/rerun, and sudo/installer failure stopping
+the baseline. Native isolated dotfile tests check the shellenv line is not
+duplicated. No actual Homebrew installation was run on this host; clean-Mac
+installation and second-Mac brew usage remain the user-side acceptance gate.
+No new skill needed; this extends the existing bootstrap workflow.

@@ -8,6 +8,7 @@ check() {
 printf 'Developer prerequisites (%s/%s)\n' "$(uname -s)" "$(uname -m)"
 for tool in git mise node java; do check "$tool"; done
 if [ "$(uname -s)" = Darwin ]; then
+  check brew
   check xcodes
   if xcode-select -p >/dev/null 2>&1; then
     printf 'FOUND selected developer directory\n'

@@ -7,7 +7,7 @@ checkout=${DEV_MACHINE_DIR:-"$HOME/dev-machine"}
 case "${1:-}" in
   --plan)
     [ "$#" -eq 1 ] || { echo 'Unexpected arguments.' >&2; exit 1; }
-    printf 'Would reuse/install mise %s or newer, install missing Apple Command Line Tools, then fetch and apply macos-mobile.\n' "$MISE_RELEASE"
+    printf 'Would reuse/install mise %s or newer, install missing Apple Command Line Tools and Homebrew CLI, then fetch and apply macos-mobile.\n' "$MISE_RELEASE"
     printf 'Checkout: %s\nNo commands run, no files downloaded, no software installed.\n' "$checkout"
     exit 0 ;;
   '') [ "$#" -eq 0 ] || { echo 'Unexpected arguments.' >&2; exit 1; } ;;
@@ -51,5 +51,17 @@ if ! version_at_least "$existing_version" "$MISE_RELEASE"; then
 fi
 printf 'Installing Apple Command Line Tools if missing (Git is included)...\n'
 mise --yes bootstrap macos command-line-tools apply
+# Reuse Homebrew when present; install its real CLI before package provisioning.
+if ! command -v brew >/dev/null; then
+  printf 'Installing Homebrew CLI (administrator access may be required)...\n'
+  tmp=${tmp:-$(mktemp -d)}
+  trap 'rm -rf "$tmp"' EXIT
+  curl -fL --retry 3 https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh -o "$tmp/homebrew-install.sh"
+  # Authenticate interactively once; NONINTERACTIVE skips installer confirmations.
+  sudo -v
+  NONINTERACTIVE=1 /bin/bash "$tmp/homebrew-install.sh"
+  command -v brew >/dev/null || { echo 'Homebrew CLI is still unavailable; stopping setup.' >&2; exit 1; }
+fi
+if [ -n "${tmp:-}" ]; then rm -rf "$tmp"; trap - EXIT; fi
 printf 'Fetching and applying the mobile baseline...\n'
 exec mise --yes -E macos,macos-mobile bootstrap --from "$REPOSITORY" --update --from-dir "$checkout"
