@@ -9,7 +9,7 @@ private-repo/
   .gitmodules            # Only the public upstream URL
   public/                # Pinned public commit
   mise.toml              # include = ["public/mise.toml"]
-  mise.macos-mobile.toml # include = ["public/mise.macos-mobile.toml"]
+  mise.macos-mobile.toml # include = ["public/mise.macos.toml", "public/mise.macos-mobile.toml"]
   dotfiles/              # Selected non-secret personal configuration
 ```
 

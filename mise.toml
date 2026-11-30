@@ -5,6 +5,3 @@ min_version = "2026.11.16"
 node = "24"
 java = "temurin-17"
 
-[tasks.doctor]
-description = "Inspect developer prerequisites without changing them"
-run = "bash {{config_root}}/scripts/doctor.sh"

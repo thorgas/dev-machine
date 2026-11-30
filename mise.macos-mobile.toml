@@ -1,5 +1,3 @@
-include = ["mise.macos.toml"]
-
 [bootstrap.packages]
 "brew:watchman" = "latest"
 "brew:aria2" = "latest"

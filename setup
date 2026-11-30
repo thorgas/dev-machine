@@ -29,7 +29,10 @@ case "$command_name" in
     if [ "$profile" != tools ]; then require_macos; fi
     command -v mise >/dev/null || fail 'Install mise first; see README. Nothing was installed.'
     args=(--cd "$ROOT")
-    if [ "$profile" != tools ]; then args+=(-E "$profile"); fi
+    case "$profile" in
+      macos) args+=(-E macos) ;;
+      macos-mobile) args+=(-E macos,macos-mobile) ;;
+    esac
     args+=(bootstrap)
     if [ "$command_name" = plan ]; then args+=(--dry-run); fi
     printf 'Profile: %s; mode: %s\n' "$profile" "$command_name"
