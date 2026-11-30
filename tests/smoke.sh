@@ -31,6 +31,7 @@ export HOME="$tmp/home"
 unset MISE_ENV ANDROID_HOME SDKMANAGER
 bash "$ROOT/setup" > /dev/null
 grep -q -- '--dry-run' "$CALLS"
+grep -Fqx -- 'macos,macos-mobile' "$CALLS"
 : > "$CALLS"
 bash "$ROOT/setup" apply tools > /dev/null
 if grep -q -- '--dry-run' "$CALLS"; then exit 1; fi

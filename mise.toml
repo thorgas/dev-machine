@@ -4,4 +4,3 @@ min_version = "2026.11.16"
 [tools]
 node = "24"
 java = "temurin-17"
-
