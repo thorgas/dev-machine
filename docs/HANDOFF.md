@@ -29,3 +29,10 @@ mise blocks so the installed runtime manager is available in future terminals.
 Routine mise package confirmations are now accepted with `--yes` in first-run
 bootstrap and `setup apply`. Preview commands remain dry runs. Regression tests
 check both reused and downloaded mise paths. Second-Mac completion remains unverified.
+
+Fixed fresh-terminal mise lookup with a native dotfile line in .zshenv, before
+.zprofile/.zshrc activation. First-run reruns now fast-forward the reused checkout
+with --update. Homebrew CLI remains optional; documented mise Raycast install.
+Native integration: `bash tests/shell-startup.sh /path/to/mise` applies only
+dotfiles and shell activation in a temporary HOME twice, preserves user content,
+and checks fresh zsh lookup using a stub activation executable. Passed on macOS.

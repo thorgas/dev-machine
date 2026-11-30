@@ -10,3 +10,7 @@ zprofile = "shims"
 "brew:gh" = "latest"
 "brew:jq" = "latest"
 "brew:ripgrep" = "latest"
+
+# zsh reads this before .zprofile and .zshrc call mise by name.
+[dotfiles]
+"~/.zshenv/dev-machine-path" = { line = 'export PATH="$HOME/.local/bin:$PATH"' }

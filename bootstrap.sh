@@ -52,4 +52,4 @@ fi
 printf 'Installing Apple Command Line Tools if missing (Git is included)...\n'
 mise --yes bootstrap macos command-line-tools apply
 printf 'Fetching and applying the mobile baseline...\n'
-exec mise --yes -E macos,macos-mobile bootstrap --from "$REPOSITORY" --from-dir "$checkout"
+exec mise --yes -E macos,macos-mobile bootstrap --from "$REPOSITORY" --update --from-dir "$checkout"

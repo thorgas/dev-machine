@@ -42,7 +42,7 @@ export HOME="$tmp/existing-home"
 bash "$ROOT/bootstrap.sh" >/dev/null
 ! grep -q '^curl' "$CALLS"
 grep -q '^mise --yes bootstrap macos command-line-tools apply' "$CALLS"
-grep -q '^mise --yes -E macos,macos-mobile bootstrap --from https://github.com/thorgas/dev-machine.git' "$CALLS"
+grep -q '^mise --yes -E macos,macos-mobile bootstrap --from https://github.com/thorgas/dev-machine.git --update' "$CALLS"
 for version in 0.0.0 2026.9.9; do
   export TEST_MISE_VERSION=$version
   export HOME="$tmp/install-$version"

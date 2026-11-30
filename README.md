@@ -123,3 +123,16 @@ after bootstrap so the activation takes effect.
 
 Install/apply commands automatically accept mise package confirmations with `--yes`.
 Administrator passwords, vendor sign-in, and license acceptance may still require interaction.
+
+The macOS profile adds `~/.local/bin` to PATH in `~/.zshenv` before the
+activation blocks run. Rerunning the first-run command fast-forwards its reused
+checkout so published setup fixes take effect (local changes are not discarded).
+
+To install another GUI app without the Homebrew CLI:
+
+```sh
+mise --yes bootstrap packages use --global brew-cask:raycast
+```
+
+This records Raycast in your own global mise config. `brew` itself is not installed
+by this baseline; existing Homebrew installations remain usable.
