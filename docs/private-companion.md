@@ -45,5 +45,5 @@ composition valid and shares the public shell settings without copying them.
 
 Optional `mise.devices.toml`, `mise.slim.toml` and `mise.automation.toml` can each
 include the matching public profile. Select those environments explicitly; apply
-mobile before slim. `public/setup check expo /path/to/app` runs the separate
-project diagnostic. No optional group runs on a core-only setup.
+mobile before slim. `public/setup check expo` runs the separate fresh-app iOS/Android smoke test.
+`public/setup check project /path/to/app` runs the existing-project diagnostic. No optional group runs on a core-only setup.

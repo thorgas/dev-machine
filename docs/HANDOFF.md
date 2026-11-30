@@ -102,3 +102,32 @@ preview/apply/doctor/check command reference, separate Expo diagnostics and
 explicit iOS/Android launch steps. Public/private update instructions preserve
 local changes and private submodule pins. Documentation commands checked against
 setup help and existing smoke tests; no installers or app builds run for this edit.
+
+
+Fresh-app runtime smoke check and researched requirements (2026-12-01):
+- `./setup check expo` now takes no existing-app path. It creates a unique retained
+  sample, verifies project-local Expo CLI, owns a separate Metro/loopback readiness
+  server, builds/launches both platforms, waits for platform-specific RN onLayout
+  callbacks and records PNGs/report/logs. Both platforms must pass. Missing tools,
+  native build failures, missing callbacks, bad screenshots and cleanup errors fail.
+- It targets exact stock names/IDs; reuses only a matching Android emulator or boots
+  it on unused ports. Cleanup stops only owned commands/Metro and owned ADB mappings;
+  it leaves devices/sample apps for inspection. Existing reverse mappings are not
+  overwritten. SIGINT/SIGTERM clean up owned foreground work.
+- Old diagnostic moved to `./setup check project PATH`; existing app projects are
+  never edited by the new smoke check. Optional automation tools are not required.
+- Added `./setup requirements` and sourced docs/requirements.md covering accounts,
+  admin/2FA/license interactions, version matrix, RAM/storage, hardware acceleration,
+  network/caches and optional groups. No account-cookie/password probes are made.
+- Actual fresh scaffold validation passed in temporary
+  expo-scaffold-validation-4JLsCG/app: Expo ~58.1.0, installed CLI 58.1.22. Both native
+  CLI help commands confirmed flags. No native build or device run was performed.
+- SDK 58 needs compile API 37: mobile SDK adapter now installs platforms 36 and 37;
+  stock runtime stays API 36. Node 24 satisfies SDK 58's documented Node >=22.13.
+- Native device/build orchestration tests are mocked. Loopback HTTP and real child
+  process capture/timeout cleanup are tested separately. The readiness transport
+  test requires local listening permission; rerun outside the restricted sandbox.
+Next target-Mac gate: update, apply mobile for the extra compile platform, then
+`./setup check expo`; inspect report.json and both screenshots. These repository
+checks do not establish actual iOS/Android native runtime acceptance. No new skill
+was created; existing implementation-delivery and Expo guidance cover this flow.

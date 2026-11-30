@@ -11,4 +11,4 @@ done
 bash "$ROOT/scripts/install-xcode.sh"
 bash "$ROOT/scripts/install-android.sh"
 bash "$ROOT/scripts/doctor.sh" mobile
-printf '\nMobile build tools ready. Open a new Terminal, then run ./setup check expo /path/to/app\n'
+printf '\nMobile build tools ready. Open a new Terminal, then run ./setup check expo\n'

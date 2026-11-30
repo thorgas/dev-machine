@@ -5,6 +5,9 @@ configuration. Uses mise, real Homebrew, Xcodes and Google's Android SDK tools.
 
 ## Quick start
 
+Read [requirements and account/sign-in prerequisites](docs/requirements.md) first,
+or run `./setup requirements` from an existing checkout.
+
 ```sh
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/thorgas/dev-machine/main/bootstrap.sh)"
 ```
@@ -23,11 +26,10 @@ cd ~/dev-machine
 ./setup apply mobile
 ```
 
-After installing your app's dependencies with its usual package manager, check it
-separately:
+Run the separate smoke check to test a fresh Expo app on both platforms:
 
 ```sh
-./setup check expo /absolute/path/to/your-app
+./setup check expo
 ```
 
 To build and launch, switch to your app directory and run one platform at a time:
@@ -39,7 +41,9 @@ npx expo run:ios --device
 npx expo run:android --device
 ```
 
-The check does not build or launch the app. Core/mobile setup does not install the
+The smoke check creates its own app, verifies project-local Expo CLI, builds and
+launches both platforms, and saves logs/screenshots. Your existing app is untouched.
+Core/mobile setup does not install the
 optional GUI helpers, slim tools or automation. See [the full quick start](docs/quick-start.md)
 for optional groups, updating an existing Mac, and private configuration.
 
@@ -81,7 +85,9 @@ Command reference:
 | `./setup` or `./setup plan GROUP` | Preview; no installation |
 | `./setup apply GROUP` | Apply that group, reusing existing installations |
 | `./setup doctor GROUP` | Check installed prerequisites for that group |
-| `./setup check expo /path/to/app` | Mobile prerequisite check plus Expo Doctor for an installed app |
+| `./setup check expo` | Fresh Expo project: verify CLI, build, launch and verify mounted UI on iOS + Android |
+| `./setup check project /path/to/app` | Expo Doctor plus prerequisites for an existing app; no build/launch |
+| `./setup requirements` | Hardware, tool versions, accounts, licenses and network prerequisites |
 | `./setup --help` | Show supported commands |
 
 For an existing public checkout, update without changing selected groups:
@@ -102,21 +108,35 @@ this baseline. Local iOS builds require macOS and full Xcode.
 
 ## Check separately with Expo
 
-After `mobile` finishes, open a new Terminal, install your app's dependencies
-using its lockfile/package manager, then run:
+After `mobile` finishes, open a new Terminal, then:
 
 ```sh
 cd ~/dev-machine
-./setup doctor mobile
-./setup check expo /path/to/your-app
+./setup check expo
 ```
 
-The Expo check verifies the app has Expo installed, checks mobile prerequisites,
-and runs `npx --yes expo-doctor@latest` in that app. It may download the diagnostic
-CLI into npm's cache. It does not install app dependencies, generate native
-projects, build, boot devices or launch the app. A successful check is not proof
-that the app runs. See [mobile workstation and launch instructions](docs/mobile-workstation.md)
-for explicit iOS/Android build-and-launch steps and tool decisions.
+This creates a fresh blank Expo app in a new cache directory, checks its installed
+project-local CLI, boots/reuses the named stock iOS/Android devices, builds and
+launches the app on both, waits for a React Native layout callback, and saves
+screenshots. It passes only if **both platforms** succeed. It does not need the
+old global `expo-cli` or the optional automation group.
+
+The report, logs and sample app are retained under
+`~/Library/Caches/dev-machine/expo-smoke-*`. Only the check's own Metro/foreground
+commands and ADB reverse mappings are cleaned up. Devices and installed smoke
+apps remain available. Existing app projects are not changed. See
+[smoke-check options and evidence](docs/expo-smoke.md).
+
+For the earlier, lighter Expo Doctor diagnostic on your existing project (install
+its dependencies first):
+
+```sh
+./setup check project /absolute/path/to/your-app
+```
+
+That command does not build or launch. Neither kind of check runs automatically
+during setup. [Mobile launch instructions](docs/mobile-workstation.md) cover
+running your actual app after the workstation check.
 
 `./setup doctor GROUP` checks only the selected group; its default is `core`.
 For extra project-specific installation adapters:
@@ -150,7 +170,7 @@ brew install --cask raycast
 
 Mock installer tests cover group routing, preview safety, fresh/repeated setup,
 Xcode selection/runtime/device logic, Android stock/slim separation, failures and
-Expo diagnostic dispatch. Native mise tests check shell setup and public/private
+Expo diagnostics and fresh-app smoke orchestration. Native mise tests check shell setup and public/private
 config composition in temporary directories. See [handoff](docs/HANDOFF.md).
 No clean-Mac installation or Expo app build/launch is claimed by these tests.
 

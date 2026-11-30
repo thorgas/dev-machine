@@ -1,5 +1,7 @@
 # Expo mobile workstation
 
+Read [requirements](requirements.md) for hardware, versions, accounts and licenses.
+
 For the shortest install-to-launch walkthrough, start with [Quick start](quick-start.md).
 
 Run the README's one-command bootstrap for **core only**. Then choose groups:
@@ -12,24 +14,27 @@ cd ~/dev-machine
 ./setup apply devices
 ./setup apply slim
 ./setup apply automation
-# Check your existing Expo app separately, after installing its dependencies:
-./setup check expo /path/to/app
+# Check a fresh app on both platforms, separately:
+./setup check expo
+# Optional existing-project diagnostic, after installing its dependencies:
+./setup check project /path/to/app
 ```
 
 | Group | Tools and behavior |
 |---|---|
 | `core` | Node 24, real Homebrew, Git/GitHub/search tools, zsh configuration |
-| `mobile` | Xcodes/aria2, full stable Xcode if absent, CocoaPods, first-launch components, iOS runtime and stock iPhone; Studio, JDK 17, API 36/build-tools 36, NDK 28.2, ARM64 Google APIs image and stock AVD; pnpm and EAS CLI |
+| `mobile` | Xcodes/aria2, full stable Xcode if absent, CocoaPods, first-launch components, iOS runtime and stock iPhone; Studio, JDK 17, compile APIs 36/37, build-tools 36, NDK 28.2, ARM64 Google APIs image and stock AVD; pnpm and EAS CLI |
 | `devices` | MiniSim for iOS/Android launch, Expo Orbit for Expo build installation, scrcpy for Android viewing |
 | `slim` | SimSlim for iOS, avdslim for Android; separate `Dev_Machine_Slim_API_36`; requires `mobile` first |
 | `automation` | Maestro, Bun, Simfleet; Baguette for Simfleet iOS streaming on macOS 26+ |
 
 `all` is an explicit opt-in to every group. `./setup` defaults to previewing
-`core`; applying core never starts mobile installers or Expo Doctor. The Expo
-check only runs when requested. It downloads the diagnostic CLI if needed,
-checks mobile prerequisites and runs Expo Doctor in the chosen app without
-building or changing native projects. Run `./setup doctor GROUP` for a narrower
-prerequisite check.
+`core`; applying core never starts mobile installers or an Expo check.
+`./setup check expo` creates a fresh sample, verifies its installed Expo CLI,
+builds/launches on both platforms and records runtime evidence. See
+[smoke-check options](expo-smoke.md). The optional
+`./setup check project PATH` runs Expo Doctor for an existing app without builds.
+Run `./setup doctor GROUP` for a narrower prerequisite check.
 
 An existing Xcode install is reused; a full-Xcode selection is preserved. If only
 Command Line Tools are selected, the script selects an installed full Xcode.
@@ -53,7 +58,8 @@ Open a new Terminal after bootstrap. From the setup checkout:
 
 ```sh
 ./setup doctor mobile
-./setup check expo /path/to/app
+./setup check expo
+./setup check project /path/to/app
 ```
 
 For an existing app, install its dependencies using its lockfile/package manager

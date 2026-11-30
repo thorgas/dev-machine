@@ -3,6 +3,10 @@
 For an Apple Silicon Mac, new or already used for development. Existing tools are
 reused where possible; project-specific version requirements still take priority.
 
+See [requirements](requirements.md) for Apple download sign-in/2FA, admin access,
+licenses, compatible tool versions, storage and network access. Local simulator
+smoke runs do not need paid Apple membership or Expo/Google accounts.
+
 ## 1. Install or update core
 
 Paste into Terminal:
@@ -72,21 +76,36 @@ the reported issue and rerun that group. No group boots devices or starts a flee
 server. Existing full-Xcode selection is preserved. Keep stock devices for final
 compatibility checks; use slim devices separately for development.
 
-## 3. Check an existing Expo app
+## 3. Smoke-check a fresh Expo app on both platforms
 
-Install the app's dependencies with its own package manager/lockfile first. Open
-a new Terminal after mobile setup, then:
+Open a new Terminal after mobile setup:
 
 ```sh
 cd ~/dev-machine
-./setup check expo /absolute/path/to/your-app
+./setup check expo
 ```
 
-This requires an Expo project with its Expo dependency installed. It checks mobile
-prerequisites and runs `npx --yes expo-doctor@latest` in that project, downloading
-the diagnostic CLI into npm's cache if needed. Failures return a nonzero status.
-It does not install app dependencies, run fixes, generate native projects, build,
-boot or launch. For prerequisites alone: `./setup doctor mobile`.
+This scaffolds a new blank app with dependencies in a fresh cache directory,
+verifies the installed project-local Expo CLI, builds and launches it on iOS and
+Android, and waits for its React Native view to lay out. Both platforms must pass.
+Logs, `ios.png`, `android.png` and `report.json` are retained with the sample app.
+The command can take time: it installs npm dependencies and performs native builds.
+It does not run during setup and does not change your existing app projects.
+
+Default devices are `Dev Machine iPhone` and `Dev_Machine_API_36` from mobile
+setup. The check boots them if needed and leaves devices/apps available afterward;
+it stops its own Metro and removes only its own ADB reverse mappings.
+[Smoke-check details](expo-smoke.md) explain evidence and device overrides.
+
+For a lighter existing-project check, install that app's dependencies using its
+own package manager, then run:
+
+```sh
+./setup check project /absolute/path/to/your-app
+```
+
+This runs prerequisite checks and Expo Doctor, without generating native projects,
+building or launching. For prerequisites alone: `./setup doctor mobile`.
 
 ## 4. Build and launch explicitly
 
@@ -106,7 +125,7 @@ npx expo run:android --device
 ```
 
 These commands can generate native projects if absent, build/install the app and
-start Metro. They are separate from setup and diagnostics. Verify a visible app
+start Metro. They are separate from the workstation smoke test and target your actual app. Verify a visible app
 screen and Metro reload on both platforms. A successful Expo Doctor run alone
 does not prove either build or launch.
 
