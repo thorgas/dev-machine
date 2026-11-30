@@ -1,5 +1,7 @@
 # Expo mobile workstation
 
+For the shortest install-to-launch walkthrough, start with [Quick start](quick-start.md).
+
 Run the README's one-command bootstrap for **core only**. Then choose groups:
 
 ```sh

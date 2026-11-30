@@ -96,3 +96,9 @@ Grouped setup refinement (supersedes all-in-one first-run behavior above):
   separate stock/slim creation, Expo check cwd and failure handling.
 Target-side app builds/launches remain unverified. No new user-only blocker was
 introduced; passwords/licenses and the second-Mac acceptance remain external gates.
+
+Documentation quick start added: core installation/update, opt-in group table,
+preview/apply/doctor/check command reference, separate Expo diagnostics and
+explicit iOS/Android launch steps. Public/private update instructions preserve
+local changes and private submodule pins. Documentation commands checked against
+setup help and existing smoke tests; no installers or app builds run for this edit.

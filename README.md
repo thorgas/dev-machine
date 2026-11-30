@@ -3,7 +3,7 @@
 Public Apple Silicon Mac setup for React Native/Expo work, with optional private
 configuration. Uses mise, real Homebrew, Xcodes and Google's Android SDK tools.
 
-## First run: core only
+## Quick start
 
 ```sh
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/thorgas/dev-machine/main/bootstrap.sh)"
@@ -15,13 +15,41 @@ Xcode, Android SDKs, simulators and automation are explicit optional groups.
 Administrator passwords may be required. No manual prerequisite installation
 is needed. Existing Homebrew and existing global mise selections are reused.
 
+Open a **new Terminal**, then choose the mobile build environment:
+
+```sh
+cd ~/dev-machine
+./setup plan mobile
+./setup apply mobile
+```
+
+After installing your app's dependencies with its usual package manager, check it
+separately:
+
+```sh
+./setup check expo /absolute/path/to/your-app
+```
+
+To build and launch, switch to your app directory and run one platform at a time:
+
+```sh
+cd /absolute/path/to/your-app
+npx expo run:ios --device
+# For Android, boot Dev_Machine_API_36 in Android Studio first:
+npx expo run:android --device
+```
+
+The check does not build or launch the app. Core/mobile setup does not install the
+optional GUI helpers, slim tools or automation. See [the full quick start](docs/quick-start.md)
+for optional groups, updating an existing Mac, and private configuration.
+
 The script is fetched from public `main`; review [bootstrap.sh](bootstrap.sh) or
 replace `main` in the URL with a reviewed commit. The downloaded mise binary is
 pinned and checksum-verified; Homebrew uses its official installer. Download the
 script and pass `--plan` for a no-change outline. Rerunning fast-forwards its
 reused checkout without discarding local changes.
 
-## Choose groups
+## Setup options
 
 ```sh
 cd ~/dev-machine
@@ -45,6 +73,27 @@ Use `./setup plan GROUP` before `./setup apply GROUP`. With no arguments,
 Groups install packages and run their own prerequisite checks. They do not boot
 devices, launch apps or start fleet services. Apple sign-in, passwords and license
 review may require interaction. Routine mise package confirmations use `--yes`.
+
+Command reference:
+
+| Command | Purpose |
+|---|---|
+| `./setup` or `./setup plan GROUP` | Preview; no installation |
+| `./setup apply GROUP` | Apply that group, reusing existing installations |
+| `./setup doctor GROUP` | Check installed prerequisites for that group |
+| `./setup check expo /path/to/app` | Mobile prerequisite check plus Expo Doctor for an installed app |
+| `./setup --help` | Show supported commands |
+
+For an existing public checkout, update without changing selected groups:
+
+```sh
+cd ~/dev-machine
+git pull --ff-only
+./setup plan mobile
+```
+
+Rerunning the first-run command also updates the checkout and applies core only.
+It does not uninstall optional tools you installed previously.
 
 Node 24, JDK 17, Android API 36/NDK 28.2 are starter defaults; project requirements
 remain authoritative. Package requests track version series/latest, so this is
