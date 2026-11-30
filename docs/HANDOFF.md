@@ -17,3 +17,8 @@ after choosing the actual project version matrix. Windows is not implemented.
 
 No new skill was created: the workflow uses existing implementation-delivery
 and commit guidance; there was no demonstrated reusable skill gap.
+
+Fresh-Mac flow: `bootstrap.sh` now supplies mise and delegates Command Line Tools
+installation and repository checkout to native mise. Homebrew CLI is not a
+prerequisite. Tests cover missing/old/current mise, checksum rejection, unsupported
+hosts, and a no-side-effect outline. Actual clean-Mac installation remains untested.

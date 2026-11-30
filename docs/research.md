@@ -24,3 +24,8 @@ Google SDK adapters. No need to introduce an additional provisioning framework.
 Nix/Devbox remains a genuine alternative for per-project mobile isolation. The
 private companion supplies personal choices without making the public baseline
 dependent on private data. Preserve upstream licenses if code is copied later.
+
+First-run correction: rechecked Strap and thoughtbot Laptop installers plus mise's
+native Command Line Tools and `bootstrap --from` commands. Prerequisites belong in
+the bootstrap flow. The entry script only installs/reuses mise; native mise owns
+Apple tool installation, Git-backed checkout, and package application.

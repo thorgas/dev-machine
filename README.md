@@ -6,17 +6,38 @@ It uses existing mise, Homebrew, Xcodes and Android SDK tools; no custom package
 
 ## Try it on another Mac
 
-Install Apple's Command Line Tools (`xcode-select --install`), Git, and
-[mise](https://mise.jdx.dev/installing-mise.html) version 2026.11.16 or later.
-Keep Homebrew installed for compatibility with the rest of your tools; see
-[Homebrew installation](https://brew.sh). This repo does not install these prerequisites automatically.
+Paste one command into Terminal on an Apple Silicon Mac:
 
 ```sh
-git clone https://github.com/thorgas/dev-machine.git
-cd dev-machine
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/thorgas/dev-machine/main/bootstrap.sh)"
+```
+
+This **installs** the baseline: it reuses a compatible mise or downloads a pinned,
+checksum-verified release, asks mise to install missing Apple Command Line Tools
+(which include Git), then fetches this repo and applies `macos-mobile`. No manual
+Git, Homebrew, Node or Java installation is needed. It may ask for your Mac admin
+password or vendor interaction. It does not silently accept Apple/Android licenses.
+Homebrew's CLI is optional: mise installs the declared formulae and casks itself.
+Existing Homebrew remains compatible and is not removed.
+
+The initial script is fetched from public `main`; read
+[bootstrap.sh](bootstrap.sh) first or replace `main` in the URL with a reviewed
+commit. The binary checksum verifies the selected mise release, not this script.
+
+For a no-change outline, download the script and pass `--plan`. Once you have
+mise installed already, the native path is:
+
+```sh
+mise bootstrap macos command-line-tools apply
+mise -E macos,macos-mobile bootstrap --from https://github.com/thorgas/dev-machine.git --from-dir "$HOME/dev-machine"
+```
+
+The first command supplies Git even on a fresh Mac; the second fetches and applies
+the configuration. To inspect an existing checkout rather than installing:
+
+```sh
+cd ~/dev-machine
 ./setup plan macos-mobile
-# Review the package list and project versions, then explicitly apply:
-./setup apply macos-mobile
 ./setup doctor
 ```
 
@@ -77,7 +98,8 @@ vendor sign-in flows. This starter never reads or exports your home settings.
 
 ```sh
 bash tests/smoke.sh
-bash -n setup scripts/doctor.sh tests/smoke.sh
+bash tests/bootstrap.sh
+bash -n bootstrap.sh setup scripts/doctor.sh tests/smoke.sh tests/bootstrap.sh
 ```
 
 Tests use mocked installers to verify preview behavior, argument validation,

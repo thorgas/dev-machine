@@ -1,3 +1,6 @@
+[bootstrap.macos]
+command_line_tools = true
+
 [bootstrap.packages]
 "brew:git" = "latest"
 "brew:gh" = "latest"
