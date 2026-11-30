@@ -25,3 +25,7 @@ hosts, and a no-side-effect outline. Actual clean-Mac installation remains untes
 
 The macOS profile declares zsh activation and login-shell shims through native
 mise blocks so the installed runtime manager is available in future terminals.
+
+Routine mise package confirmations are now accepted with `--yes` in first-run
+bootstrap and `setup apply`. Preview commands remain dry runs. Regression tests
+check both reused and downloaded mise paths. Second-Mac completion remains unverified.

@@ -50,6 +50,6 @@ if ! version_at_least "$existing_version" "$MISE_RELEASE"; then
   mv "$tmp/mise" "$HOME/.local/bin/mise"
 fi
 printf 'Installing Apple Command Line Tools if missing (Git is included)...\n'
-mise bootstrap macos command-line-tools apply
+mise --yes bootstrap macos command-line-tools apply
 printf 'Fetching and applying the mobile baseline...\n'
-exec mise -E macos,macos-mobile bootstrap --from "$REPOSITORY" --from-dir "$checkout"
+exec mise --yes -E macos,macos-mobile bootstrap --from "$REPOSITORY" --from-dir "$checkout"

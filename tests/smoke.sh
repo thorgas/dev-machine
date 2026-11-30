@@ -31,9 +31,11 @@ export HOME="$tmp/home"
 unset MISE_ENV ANDROID_HOME SDKMANAGER
 bash "$ROOT/setup" > /dev/null
 grep -q -- '--dry-run' "$CALLS"
+! grep -Fqx -- '--yes' "$CALLS"
 grep -Fqx -- 'macos,macos-mobile' "$CALLS"
 : > "$CALLS"
 bash "$ROOT/setup" apply tools > /dev/null
+grep -Fqx -- '--yes' "$CALLS"
 if grep -q -- '--dry-run' "$CALLS"; then exit 1; fi
 : > "$CALLS"
 bash "$ROOT/setup" xcode plan 27.2.0 > /dev/null

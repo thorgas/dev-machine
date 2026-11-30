@@ -28,8 +28,8 @@ For a no-change outline, download the script and pass `--plan`. Once you have
 mise installed already, the native path is:
 
 ```sh
-mise bootstrap macos command-line-tools apply
-mise -E macos,macos-mobile bootstrap --from https://github.com/thorgas/dev-machine.git --from-dir "$HOME/dev-machine"
+mise --yes bootstrap macos command-line-tools apply
+mise --yes -E macos,macos-mobile bootstrap --from https://github.com/thorgas/dev-machine.git --from-dir "$HOME/dev-machine"
 ```
 
 The first command supplies Git even on a fresh Mac; the second fetches and applies
@@ -120,3 +120,6 @@ before changing global runtime ownership. The macOS profile adds native mise act
 future terminals. It does not remove older runtime managers; review overlapping
 initialization before relying on global runtime selection. Open a new Terminal
 after bootstrap so the activation takes effect.
+
+Install/apply commands automatically accept mise package confirmations with `--yes`.
+Administrator passwords, vendor sign-in, and license acceptance may still require interaction.

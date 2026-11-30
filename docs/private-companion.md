@@ -20,7 +20,7 @@ intentional. Preview from the private repo after reviewing and trusting its conf
 ```sh
 mise trust
 mise -E macos-mobile bootstrap --dry-run
-mise -E macos-mobile bootstrap
+mise --yes -E macos-mobile bootstrap
 ```
 
 Private settings stay in the private repository; the public repo never fetches

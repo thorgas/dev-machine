@@ -34,7 +34,7 @@ case "$command_name" in
       macos-mobile) args+=(-E macos,macos-mobile) ;;
     esac
     args+=(bootstrap)
-    if [ "$command_name" = plan ]; then args+=(--dry-run); fi
+    if [ "$command_name" = plan ]; then args+=(--dry-run); else args+=(--yes); fi
     printf 'Profile: %s; mode: %s\n' "$profile" "$command_name"
     printf 'Mise also reads applicable user/system configuration; inspect `mise config` before applying.\n'
     # Trust is scoped to this invocation. No permanent trusted root is added.
