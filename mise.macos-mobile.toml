@@ -2,7 +2,30 @@
 "brew:watchman" = "latest"
 "brew:aria2" = "latest"
 "brew:xcodes" = "latest"
+"brew:cocoapods" = "latest"
+"brew:scrcpy" = "latest"
+"brew:mobai-app/tap/simslim" = "latest"
+"brew:kdbhalala/avdslim/avdslim" = "latest"
+"brew:mobile-dev-inc/tap/maestro" = "latest"
+"brew-cask:minisim" = "latest"
+"brew-cask:expo-orbit" = "latest"
 "brew-cask:android-studio" = "latest"
 "brew-cask:android-commandlinetools" = "latest"
 
-# No simulator is booted, no Xcode is selected and no licenses are accepted here.
+# Device provisioning runs after packages and language tools are installed.
+
+[bootstrap.hooks.final]
+description = "Provision Expo iOS and Android workstation"
+run = [
+  'MISE_TRUSTED_CONFIG_PATHS="{{ vars.dev_machine_root }}" mise --yes --cd "{{ vars.dev_machine_root }}" -E shell,shell-mobile dotfiles apply',
+  'mise exec -- bash "{{ vars.dev_machine_root }}/scripts/mobile-workstation.sh"',
+]
+
+[bootstrap.brew.taps]
+"kdbhalala/avdslim" = "https://github.com/kdbhalala/avdslim.git"
+
+[tools]
+bun = "latest"
+pnpm = "latest"
+"npm:simfleet" = "latest"
+"npm:eas-cli" = "latest"

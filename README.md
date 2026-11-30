@@ -53,31 +53,26 @@ from this directory before applying, especially on an existing machine.
 The script temporarily trusts this checkout for its invocation; review the code
 and use a reviewed commit. It never adds a permanent trusted root.
 
-## Mobile tools
+## Mobile workstation
+
+The `macos-mobile` bootstrap now provisions full Xcode and an iOS Simulator,
+Android SDK packages and stock/slim ARM64 AVDs, CocoaPods, and device-management
+and automation tools. See [the full tool list and Expo launch steps](docs/mobile-workstation.md).
+Apple sign-in, passwords and license review can require interaction. Existing
+Xcode selection and devices are preserved; no device is booted automatically.
+
+For project-specific Xcode versions or the standalone Android package adapter:
 
 ```sh
 ./setup xcode plan 27.2.0
 ./setup xcode apply 27.2.0
-# Select the desired installed version yourself with xcodes select.
-
 ./setup android plan
 ./setup android apply
 ```
 
-Xcodes automatically uses aria2 when `aria2c` is on PATH. The XIP extraction flag
-is experimental and applies to XIP archives. Downloads, Apple sign-in, license
-prompts, and first launch may need interaction. Active Xcode selection is not
-changed automatically.
-
-The Android example installs API 36, build-tools 36.0.0, NDK 28.2.13676358,
-platform-tools and emulator into `ANDROID_HOME` (default macOS:
-`~/Library/Android/sdk`; Linux: `~/Android/Sdk`). Adjust `packages` in `setup`
-to your project's requirements. Set `SDKMANAGER` to the full executable path if
-`sdkmanager` is not on PATH. Review vendor license prompts interactively.
-System images and AVD creation are intentionally separate: use Studio's Device
-Manager for an ARM64 development image and retain an unmodified compatibility
-AVD. Simulator runtimes, signing, first launches, GUI permissions, and emulator
-acceleration are not established by package installation.
+The standalone adapters do not replace the full workstation bootstrap. Project
+SDK/NDK/runtime versions remain authoritative. Simulator/device app acceptance
+must be performed on the target Mac after provisioning.
 
 ## Public and private separation
 
@@ -105,8 +100,8 @@ iOS/Android build, simulator boot or second-Mac acceptance is claimed.
 `doctor` checks command presence and simulator tooling, returns nonzero for
 missing prerequisites, and does not change anything.
 
-Device fleet management, slim emulators, worktree helpers, GUI app preferences,
-container-runtime changes and hosted-provider adapters remain follow-up modules.
+Worktree helpers, GUI app preferences, container-runtime changes and
+hosted-provider adapters remain follow-up modules.
 See [research and reuse](docs/research.md). This is an independently authored
 starter; no third-party setup scripts were copied.
 

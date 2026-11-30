@@ -46,3 +46,35 @@ the baseline. Native isolated dotfile tests check the shellenv line is not
 duplicated. No actual Homebrew installation was run on this host; clean-Mac
 installation and second-Mac brew usage remain the user-side acceptance gate.
 No new skill needed; this extends the existing bootstrap workflow.
+
+
+Mobile workstation expansion (supersedes the initial adapter-only baseline):
+- Native final hook provisions missing full Xcode, preserves existing full selection,
+  prompts for outstanding Apple license review, completes first launch, supplies an
+  iOS runtime and named stock iPhone. Uses aria2 and experimental unxip via Xcodes.
+- Android licenses/packages/image, stock AVD and separate avdslim AVD are provisioned.
+- Adds CocoaPods, MiniSim, Orbit, SimSlim, avdslim, scrcpy, Maestro, Bun, pnpm,
+  Simfleet/EAS and conditional Baguette; no devices/services started.
+- Global mise defaults are set only when resolution from HOME is missing.
+- Shell dotfiles moved to direct profiles: mise rejects dotfiles inside includes.
+  Private companion overrides vars.dev_machine_root to point hooks at its public
+  submodule. Native public/private previews verify paths with spaces.
+- Doctor checks CLI/app presence and device inventories, then bootstrap reports
+  provisioning complete. No app build/launch is claimed by this diagnostic.
+
+Checks: tests/bootstrap.sh, tests/smoke.sh, tests/xcode-bootstrap.sh,
+tests/android-bootstrap.sh, tests/mobile-workstation.sh, native
+`tests/shell-startup.sh MISE_BINARY` and `tests/config-composition.sh MISE_BINARY`,
+plus Bash/Node syntax and diff checks. Installer/device behavior is mocked except
+native mise config parsing and temporary shell-file edits. Follow
+`docs/mobile-workstation.md` on the second Mac to build/launch an Expo app on stock
+iOS/Android, confirm its screen and Metro reload, then test slim devices.
+No host software installation or device boot was performed here. Vendor auth,
+licenses, target macOS compatibility and app-specific settings remain target-side
+gates. No new reusable skill was needed; existing delivery/Expo guidance suffices.
+
+Live native previews also passed for the full package and tool declarations using
+isolated caches and a clean PATH. An initial package preview hit this host's RVM
+Ruby being blocked by Homebrew's evaluator sandbox; clean PATH resolved that
+host-specific issue. Some external-tap formulae may build Go sources rather than
+use bottles. These previews did not install software.

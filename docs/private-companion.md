@@ -27,3 +27,14 @@ Private settings stay in the private repository; the public repo never fetches
 it, executes its hooks, or needs private authentication. Update the public
 submodule intentionally, review its diff, then commit the new pointer privately.
 Keep credentials and signing materials outside both repositories.
+
+The private `mise.toml` must override the public root used by provisioning hooks:
+
+```toml
+[vars]
+dev_machine_root = "{{ config_root }}/public"
+```
+
+Shell dotfiles live in direct `mise.shell*.toml` profiles and are applied by the
+public hooks. They cannot be put into config includes. This keeps private
+composition valid and shares the public shell settings without copying them.

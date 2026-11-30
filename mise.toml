@@ -4,3 +4,6 @@ min_version = "2026.11.16"
 [tools]
 node = "24"
 java = "temurin-17"
+
+[vars]
+dev_machine_root = "{{ config_root }}"

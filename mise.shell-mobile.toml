@@ -1,0 +1,5 @@
+[dotfiles]
+"~/.zshenv/dev-machine-android-home" = { line = 'export ANDROID_HOME="${ANDROID_HOME:-$HOME/Library/Android/sdk}"' }
+"~/.zshenv/dev-machine-android-path" = { line = 'export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"' }
+
+"~/.zshenv/dev-machine-android-root" = { line = 'export ANDROID_SDK_ROOT="$ANDROID_HOME"' }
