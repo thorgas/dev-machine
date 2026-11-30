@@ -1,67 +1,76 @@
 # Dev Machine
 
-A small, public developer-machine baseline with optional private configuration.
-Designed first for an Apple Silicon Mac running React Native/Expo projects.
-It uses existing mise, Homebrew, Xcodes and Android SDK tools; no custom package manager.
+Public Apple Silicon Mac setup for React Native/Expo work, with optional private
+configuration. Uses mise, real Homebrew, Xcodes and Google's Android SDK tools.
 
-## Try it on another Mac
-
-Paste one command into Terminal on an Apple Silicon Mac:
+## First run: core only
 
 ```sh
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/thorgas/dev-machine/main/bootstrap.sh)"
 ```
 
-This **installs** the baseline: it reuses a compatible mise or downloads a pinned,
-checksum-verified release, asks mise to install missing Apple Command Line Tools
-(which include Git), installs the real Homebrew CLI if missing, then fetches this
-repo and applies `macos-mobile`. No manual
-Git, Homebrew, Node or Java installation is needed. It may ask for your Mac admin
-password or vendor interaction. It does not silently accept Apple/Android licenses.
-The bootstrap uses Homebrew's official installer and reuses an existing CLI.
-Mise and Homebrew can both manage installed packages.
+This installs/reuses mise, Apple Command Line Tools (including Git), Homebrew,
+Node 24 and basic GitHub/search CLI tools. It configures zsh and stops there.
+Xcode, Android SDKs, simulators and automation are explicit optional groups.
+Administrator passwords may be required. No manual prerequisite installation
+is needed. Existing Homebrew and existing global mise selections are reused.
 
-The initial script is fetched from public `main`; read
-[bootstrap.sh](bootstrap.sh) first or replace `main` in the URL with a reviewed
-commit. The binary checksum verifies the selected mise release, not this script.
+The script is fetched from public `main`; review [bootstrap.sh](bootstrap.sh) or
+replace `main` in the URL with a reviewed commit. The downloaded mise binary is
+pinned and checksum-verified; Homebrew uses its official installer. Download the
+script and pass `--plan` for a no-change outline. Rerunning fast-forwards its
+reused checkout without discarding local changes.
 
-For a no-change outline, download the script and pass `--plan`. Use the first-run
-command above even when mise is installed: it also ensures Homebrew is available.
-The Homebrew installer is fetched from the official `Homebrew/install` repository;
-it is not covered by the pinned mise binary checksum.
-
-To inspect an existing checkout rather than installing:
+## Choose groups
 
 ```sh
 cd ~/dev-machine
-./setup plan macos-mobile
-./setup doctor
+./setup plan mobile
+./setup apply mobile
 ```
 
-Profiles: `tools` installs the shared Node/Java defaults; `macos` also adds basic
-CLI packages; `macos-mobile` also adds Watchman, aria2, Xcodes, Android Studio and
-Android command-line tools. The Node 24 and Java 17 defaults are examples: each
-project's required versions remain authoritative. Tool requests use version
-series and packages track latest; this starter is not an exact reproducible image.
+| Group | Installs/configures |
+|---|---|
+| `core` (default) | mise, Git/basic CLI tools, Node, Homebrew shell setup; first-run script also ensures Homebrew/CLT |
+| `mobile` | Full Xcode/iOS runtime and stock iPhone, Android Studio/SDK/NDK/JDK and stock ARM64 AVD, Watchman, CocoaPods, pnpm, EAS CLI |
+| `devices` | MiniSim, Expo Orbit, scrcpy |
+| `slim` | SimSlim, avdslim, separate slim Android AVD; apply `mobile` first |
+| `automation` | Maestro, Bun, Simfleet; Baguette on macOS 26+; use with `mobile` and `slim` for fleet workflows |
+| `all` | Every group above, explicitly |
+| `tools` | Project Node default only; no Mac machine provisioning |
 
-The `tools` profile can be tried from a POSIX shell on macOS/Linux. Android tasks
-support both platforms. Windows and complete Linux provisioning are not tested
-or implemented. Local iOS builds require macOS and full Xcode.
+Use `./setup plan GROUP` before `./setup apply GROUP`. With no arguments,
+`./setup` previews `core`. The legacy names `macos` and `macos-mobile` map to
+`core` and `mobile`. Neither previews nor first-run core setup run Expo checks.
+Groups install packages and run their own prerequisite checks. They do not boot
+devices, launch apps or start fleet services. Apple sign-in, passwords and license
+review may require interaction. Routine mise package confirmations use `--yes`.
 
-Mise merges applicable user/system configuration too: inspect `mise config`
-from this directory before applying, especially on an existing machine.
-The script temporarily trusts this checkout for its invocation; review the code
-and use a reviewed commit. It never adds a permanent trusted root.
+Node 24, JDK 17, Android API 36/NDK 28.2 are starter defaults; project requirements
+remain authoritative. Package requests track version series/latest, so this is
+not an exact reproducible image. Complete Windows/Linux provisioning is outside
+this baseline. Local iOS builds require macOS and full Xcode.
 
-## Mobile workstation
+## Check separately with Expo
 
-The `macos-mobile` bootstrap now provisions full Xcode and an iOS Simulator,
-Android SDK packages and stock/slim ARM64 AVDs, CocoaPods, and device-management
-and automation tools. See [the full tool list and Expo launch steps](docs/mobile-workstation.md).
-Apple sign-in, passwords and license review can require interaction. Existing
-Xcode selection and devices are preserved; no device is booted automatically.
+After `mobile` finishes, open a new Terminal, install your app's dependencies
+using its lockfile/package manager, then run:
 
-For project-specific Xcode versions or the standalone Android package adapter:
+```sh
+cd ~/dev-machine
+./setup doctor mobile
+./setup check expo /path/to/your-app
+```
+
+The Expo check verifies the app has Expo installed, checks mobile prerequisites,
+and runs `npx --yes expo-doctor@latest` in that app. It may download the diagnostic
+CLI into npm's cache. It does not install app dependencies, generate native
+projects, build, boot devices or launch the app. A successful check is not proof
+that the app runs. See [mobile workstation and launch instructions](docs/mobile-workstation.md)
+for explicit iOS/Android build-and-launch steps and tool decisions.
+
+`./setup doctor GROUP` checks only the selected group; its default is `core`.
+For extra project-specific installation adapters:
 
 ```sh
 ./setup xcode plan 27.2.0
@@ -70,62 +79,30 @@ For project-specific Xcode versions or the standalone Android package adapter:
 ./setup android apply
 ```
 
-The standalone adapters do not replace the full workstation bootstrap. Project
-SDK/NDK/runtime versions remain authoritative. Simulator/device app acceptance
-must be performed on the target Mac after provisioning.
+## Private settings and runtime ownership
 
-## Public and private separation
+Colleagues need only this public repo. An optional private companion pins it as
+a submodule; see [private companion](docs/private-companion.md). Keep credentials,
+SSH keys, signing materials and keystores in your vault/vendor tools. The public
+repo never fetches private settings, and setup does not export your home files.
 
-Colleagues need only this public repo. It contains no personal dotfiles or
-credentials. Your private companion can include a pinned checkout of this repo
-and add its own mise configuration, apps and dotfiles. See
-[private companion design](docs/private-companion.md).
-
-Neither repo should contain plaintext tokens, SSH keys, signing certificates,
-keystores or downloaded third-party installers. Private Git is configuration
-storage, not a credential vault. Use your existing password/secret manager and
-vendor sign-in flows. This starter never reads or exports your home settings.
-
-## Status and checks
-
-```sh
-bash tests/smoke.sh
-bash tests/bootstrap.sh
-bash -n bootstrap.sh setup scripts/doctor.sh tests/smoke.sh tests/bootstrap.sh
-```
-
-Tests use mocked installers to verify preview behavior, argument validation,
-Xcode selection policy and SDK paths containing spaces. No actual installation,
-iOS/Android build, simulator boot or second-Mac acceptance is claimed.
-`doctor` checks command presence and simulator tooling, returns nonzero for
-missing prerequisites, and does not change anything.
-
-Worktree helpers, GUI app preferences, container-runtime changes and
-hosted-provider adapters remain follow-up modules.
-See [research and reuse](docs/research.md). This is an independently authored
-starter; no third-party setup scripts were copied.
-
-Runtime selection is scoped to the current mise project. After installation,
-use `mise exec -- node --version` in this checkout, or activate mise in a shell
-with `eval "$(mise activate zsh)"`. Review existing nvm/fnm/Volta initialization
-before changing global runtime ownership. The macOS profile adds native mise activation blocks to zsh startup files for
-future terminals. It does not remove older runtime managers; review overlapping
-initialization before relying on global runtime selection. Open a new Terminal
-after bootstrap so the activation takes effect.
-
-Install/apply commands automatically accept mise package confirmations with `--yes`.
-Administrator passwords, vendor sign-in, and license acceptance may still require interaction.
-
-The macOS profile adds `~/.local/bin` to PATH in `~/.zshenv` before the
-activation blocks run. Rerunning the first-run command fast-forwards its reused
-checkout so published setup fixes take effect (local changes are not discarded).
-
-To install another GUI app:
+Mise merges applicable user/system config: review `mise config` before applying.
+The wrapper trusts its checkout only for the invocation. Missing global mise
+runtime defaults are supplied by selected groups; existing choices are preserved.
+Projects can override them. Review overlapping fnm/nvm/Volta/SDKMAN initialization.
+Shell paths are managed through native mise dotfile profiles; open a new login
+terminal after setup. Standard commands then work normally:
 
 ```sh
 brew install --cask raycast
 ```
 
-Homebrew shell setup is added to `~/.zprofile`. Open a new login terminal after
-bootstrap. To also record an app in your global mise config, use
-`mise --yes bootstrap packages use --global brew-cask:raycast`.
+## Verification
+
+Mock installer tests cover group routing, preview safety, fresh/repeated setup,
+Xcode selection/runtime/device logic, Android stock/slim separation, failures and
+Expo diagnostic dispatch. Native mise tests check shell setup and public/private
+config composition in temporary directories. See [handoff](docs/HANDOFF.md).
+No clean-Mac installation or Expo app build/launch is claimed by these tests.
+
+[Research and reuse](docs/research.md) records the existing solutions considered.

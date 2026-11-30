@@ -14,3 +14,6 @@ zprofile = "shims"
 # Apply dotfiles from a direct profile: mise forbids them in config includes.
 [bootstrap.hooks.post-packages]
 run = 'MISE_TRUSTED_CONFIG_PATHS="{{ vars.dev_machine_root }}" mise --yes --cd "{{ vars.dev_machine_root }}" -E shell dotfiles apply'
+
+[bootstrap.hooks.final]
+run = 'mise exec -- bash "{{ vars.dev_machine_root }}/scripts/core-workstation.sh"'

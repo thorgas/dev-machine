@@ -3,7 +3,6 @@ min_version = "2026.11.16"
 # Defaults for trying this baseline. Projects retain their own version pins.
 [tools]
 node = "24"
-java = "temurin-17"
 
 [vars]
 dev_machine_root = "{{ config_root }}"

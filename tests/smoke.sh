@@ -32,11 +32,17 @@ unset MISE_ENV ANDROID_HOME SDKMANAGER
 bash "$ROOT/setup" > /dev/null
 grep -q -- '--dry-run' "$CALLS"
 ! grep -Fqx -- '--yes' "$CALLS"
-grep -Fqx -- 'macos,macos-mobile' "$CALLS"
+grep -Fqx -- 'macos' "$CALLS"
 : > "$CALLS"
 bash "$ROOT/setup" apply tools > /dev/null
 grep -Fqx -- '--yes' "$CALLS"
 if grep -q -- '--dry-run' "$CALLS"; then exit 1; fi
+for mapping in mobile:macos,macos-mobile devices:macos,devices slim:macos,slim automation:macos,automation all:macos,macos-mobile,devices,slim,automation; do
+  : > "$CALLS"
+  bash "$ROOT/setup" plan "${mapping%%:*}" >/dev/null
+  grep -Fxq -- "${mapping#*:}" "$CALLS"
+  grep -Fxq -- '--dry-run' "$CALLS"
+done
 : > "$CALLS"
 bash "$ROOT/setup" xcode plan 27.2.0 > /dev/null
 [ ! -s "$CALLS" ]

@@ -4,12 +4,13 @@ ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
 usage() {
   cat <<'HELP'
 Usage:
-  ./setup plan|apply [tools|macos|macos-mobile]
-  ./setup doctor
+  ./setup plan|apply [core|mobile|devices|slim|automation|all|tools]
+  ./setup doctor [core|mobile|devices|slim|automation|all]
+  ./setup check expo /path/to/app
   ./setup xcode plan|apply VERSION
   ./setup android plan|apply
 
-Default: plan macos-mobile. No packages install until you choose apply.
+Default: plan core. No packages install until you choose apply.
 Requires mise >= 2026.11.16; see README for prerequisites.
 HELP
 }
@@ -20,18 +21,25 @@ command_name=${1:-plan}
 case "$command_name" in
   help|--help|-h) usage; exit 0 ;;
   doctor)
-    [ "$#" -eq 1 ] || fail 'doctor takes no arguments.'
-    exec bash "$ROOT/scripts/doctor.sh" ;;
+    [ "$#" -le 2 ] || fail 'doctor accepts one optional group.'
+    exec bash "$ROOT/scripts/doctor.sh" "${2:-core}" ;;
+  check)
+    [ "$#" -eq 3 ] && [ "$2" = expo ] || fail 'Use: ./setup check expo /path/to/app'
+    exec bash "$ROOT/scripts/check-expo.sh" "$3" ;;
   plan|apply)
     [ "$#" -le 2 ] || fail 'Too many arguments.'
-    profile=${2:-macos-mobile}
-    case "$profile" in tools|macos|macos-mobile) ;; *) fail "Unknown profile: $profile" ;; esac
+    profile=${2:-core}
+    case "$profile" in core|mobile|devices|slim|automation|all|tools|macos|macos-mobile) ;; *) fail "Unknown profile: $profile" ;; esac
     if [ "$profile" != tools ]; then require_macos; fi
     command -v mise >/dev/null || fail 'Install mise first; see README. Nothing was installed.'
     args=(--cd "$ROOT")
     case "$profile" in
-      macos) args+=(-E macos) ;;
-      macos-mobile) args+=(-E macos,macos-mobile) ;;
+      core|macos) args+=(-E macos) ;;
+      mobile|macos-mobile) args+=(-E macos,macos-mobile) ;;
+      devices) args+=(-E macos,devices) ;;
+      slim) args+=(-E macos,slim) ;;
+      automation) args+=(-E macos,automation) ;;
+      all) args+=(-E macos,macos-mobile,devices,slim,automation) ;;
     esac
     args+=(bootstrap)
     if [ "$command_name" = plan ]; then args+=(--dry-run); else args+=(--yes); fi

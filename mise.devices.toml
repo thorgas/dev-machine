@@ -1,0 +1,4 @@
+[bootstrap.packages]
+"brew:scrcpy" = "latest"
+"brew-cask:minisim" = "latest"
+"brew-cask:expo-orbit" = "latest"

@@ -36,9 +36,15 @@ grep -Fxq -- "--sdk_root=$ANDROID_HOME" "$CALLS"
 grep -Fxq 'system-images;android-36;google_apis;arm64-v8a' "$CALLS"
 grep -Fxq 'ndk;28.2.13676358' "$CALLS"
 grep -q '^avdmanager create avd --name Dev_Machine_API_36' "$CALLS"
+! grep -q '^avdslim' "$CALLS"
+mkdir -p "$tmp/project/scripts"
+cp "$ROOT/scripts/slim-workstation.sh" "$tmp/project/scripts/"
+printf '#!/bin/bash\nexit 0\n' > "$tmp/project/scripts/doctor.sh"
+bash "$tmp/project/scripts/slim-workstation.sh" >/dev/null
 grep -Fxq 'avdslim create Dev_Machine_Slim_API_36 --api=36 --device=pixel_7 --ram=2048' "$CALLS"
 : > "$CALLS"
 bash "$ROOT/scripts/install-android.sh" >/dev/null
+bash "$tmp/project/scripts/slim-workstation.sh" >/dev/null
 ! grep -Eq '^avdmanager create|^avdslim create' "$CALLS"
 for failure in FAIL_LICENSES FAIL_PACKAGES; do
   : > "$CALLS"

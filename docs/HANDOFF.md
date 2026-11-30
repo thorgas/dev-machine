@@ -78,3 +78,21 @@ isolated caches and a clean PATH. An initial package preview hit this host's RVM
 Ruby being blocked by Homebrew's evaluator sandbox; clean PATH resolved that
 host-specific issue. Some external-tap formulae may build Go sources rather than
 use bottles. These previews did not install software.
+
+
+Grouped setup refinement (supersedes all-in-one first-run behavior above):
+- First-run bootstrap and bare `./setup` now select core only. Java moved out
+  of root tools. Optional groups are mobile, devices, slim and automation; all
+  is explicitly opt-in. Legacy macos/macos-mobile aliases remain.
+- Mobile creates stock devices only. Slim creates its separate AVD and installs
+  SimSlim/avdslim. Automation adds Bun/Simfleet/Maestro and conditional Baguette.
+- `./setup check expo PATH` separately validates an installed Expo app, checks
+  mobile prerequisites and invokes Expo Doctor. It downloads only the diagnostic
+  CLI through npx; it does not install app dependencies, prebuild, build, boot or
+  launch. A diagnostic pass cannot establish app runtime acceptance.
+- Doctor checks are group-specific. Private profiles now mirror group boundaries
+  and use macos,macos-mobile together for mobile. No implicit optional groups.
+- Tests cover dispatch, core-only hooks, combined public/private group hooks,
+  separate stock/slim creation, Expo check cwd and failure handling.
+Target-side app builds/launches remain unverified. No new user-only blocker was
+introduced; passwords/licenses and the second-Mac acceptance remain external gates.

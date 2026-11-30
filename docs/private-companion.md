@@ -9,7 +9,8 @@ private-repo/
   .gitmodules            # Only the public upstream URL
   public/                # Pinned public commit
   mise.toml              # include = ["public/mise.toml"]
-  mise.macos-mobile.toml # include = ["public/mise.macos.toml", "public/mise.macos-mobile.toml"]
+  mise.macos.toml        # include = ["public/mise.macos.toml"]
+  mise.macos-mobile.toml # include = ["public/mise.macos-mobile.toml"]
   dotfiles/              # Selected non-secret personal configuration
 ```
 
@@ -19,8 +20,11 @@ intentional. Preview from the private repo after reviewing and trusting its conf
 
 ```sh
 mise trust
-mise -E macos-mobile bootstrap --dry-run
-mise --yes -E macos-mobile bootstrap
+mise -E macos bootstrap --dry-run
+mise --yes -E macos bootstrap
+# Optional mobile build environment:
+mise -E macos,macos-mobile bootstrap --dry-run
+mise --yes -E macos,macos-mobile bootstrap
 ```
 
 Private settings stay in the private repository; the public repo never fetches
@@ -38,3 +42,8 @@ dev_machine_root = "{{ config_root }}/public"
 Shell dotfiles live in direct `mise.shell*.toml` profiles and are applied by the
 public hooks. They cannot be put into config includes. This keeps private
 composition valid and shares the public shell settings without copying them.
+
+Optional `mise.devices.toml`, `mise.slim.toml` and `mise.automation.toml` can each
+include the matching public profile. Select those environments explicitly; apply
+mobile before slim. `public/setup check expo /path/to/app` runs the separate
+project diagnostic. No optional group runs on a core-only setup.

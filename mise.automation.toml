@@ -1,0 +1,11 @@
+[bootstrap.packages]
+"brew:mobile-dev-inc/tap/maestro" = "latest"
+
+[tools]
+java = "temurin-17"
+bun = "latest"
+"npm:simfleet" = "latest"
+
+[bootstrap.hooks.final]
+description = "Configure mobile automation tools without starting services"
+run = 'mise exec -- bash "{{ vars.dev_machine_root }}/scripts/automation-workstation.sh"'

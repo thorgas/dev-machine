@@ -20,13 +20,26 @@ command() { if [ "$*" = '-v baguette' ]; then return 1; else builtin command "$@
 export -f mise sw_vers brew command
 printf '#!/bin/bash\nexit "${FAIL_DOCTOR:-0}"\n' > "$tmp/project with spaces/scripts/doctor.sh"
 NO_GLOBAL=1 bash "$tmp/project with spaces/scripts/mobile-workstation.sh" >/dev/null
-[ "$(grep -c 'use --global' "$CALLS")" -eq 6 ]
+[ "$(grep -c 'use --global' "$CALLS")" -eq 4 ]
 grep -Fxq 'xcode' "$CALLS"
 grep -Fxq 'android' "$CALLS"
-grep -Fxq 'brew install baguette' "$CALLS"
+! grep -q '^brew install' "$CALLS"
 : > "$CALLS"
 MACOS_VERSION=15.0 bash "$tmp/project with spaces/scripts/mobile-workstation.sh" >/dev/null
 ! grep -Eq 'use --global|brew install' "$CALLS"
 if FAIL_DOCTOR=1 bash "$tmp/project with spaces/scripts/mobile-workstation.sh" > "$tmp/failed" 2>&1; then exit 1; fi
-! grep -q 'workstation provisioned' "$tmp/failed"
+! grep -q 'Mobile build tools ready' "$tmp/failed"
+cp "$ROOT/scripts/core-workstation.sh" "$tmp/project with spaces/scripts/"
+: > "$CALLS"
+NO_GLOBAL=1 bash "$tmp/project with spaces/scripts/core-workstation.sh" >/dev/null
+[ "$(grep -c 'use --global' "$CALLS")" -eq 1 ]
+! grep -Eq '^xcode$|^android$|^brew install' "$CALLS"
+cp "$ROOT/scripts/automation-workstation.sh" "$tmp/project with spaces/scripts/"
+: > "$CALLS"
+NO_GLOBAL=1 bash "$tmp/project with spaces/scripts/automation-workstation.sh" >/dev/null
+[ "$(grep -c 'use --global' "$CALLS")" -eq 3 ]
+grep -Fxq 'brew install baguette' "$CALLS"
+: > "$CALLS"
+MACOS_VERSION=15.0 bash "$tmp/project with spaces/scripts/automation-workstation.sh" >/dev/null
+! grep -Eq 'use --global|brew install' "$CALLS"
 printf 'PASS: workstation orchestration, default runtimes, existing selections, supported/older macOS.\n'

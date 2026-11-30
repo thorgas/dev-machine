@@ -13,7 +13,4 @@ existing=$(avdmanager list avd -c)
 if ! printf '%s\n' "$existing" | grep -Fxq Dev_Machine_API_36; then
   printf 'no\n' | avdmanager create avd --name Dev_Machine_API_36 --package 'system-images;android-36;google_apis;arm64-v8a' --device pixel_7
 fi
-if ! printf '%s\n' "$existing" | grep -Fxq Dev_Machine_Slim_API_36; then
-  avdslim create Dev_Machine_Slim_API_36 --api=36 --device=pixel_7 --ram=2048
-fi
-printf 'Android stock and slim AVDs are ready; neither was booted.\n'
+printf 'Android stock AVD is ready; it was not booted.\n'

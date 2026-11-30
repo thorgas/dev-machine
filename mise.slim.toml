@@ -1,0 +1,10 @@
+[bootstrap.packages]
+"brew:mobai-app/tap/simslim" = "latest"
+"brew:kdbhalala/avdslim/avdslim" = "latest"
+
+[bootstrap.brew.taps]
+"kdbhalala/avdslim" = "https://github.com/kdbhalala/avdslim.git"
+
+[bootstrap.hooks.final]
+description = "Set up a separate slim development AVD"
+run = 'mise exec -- bash "{{ vars.dev_machine_root }}/scripts/slim-workstation.sh"'

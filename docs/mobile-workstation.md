@@ -1,20 +1,38 @@
 # Expo mobile workstation
 
-Run the README's one-command bootstrap. The `macos-mobile` environment installs:
+Run the README's one-command bootstrap for **core only**. Then choose groups:
 
-| Area | Tools and behavior |
+```sh
+cd ~/dev-machine
+./setup plan mobile
+./setup apply mobile
+# Optional, separately:
+./setup apply devices
+./setup apply slim
+./setup apply automation
+# Check your existing Expo app separately, after installing its dependencies:
+./setup check expo /path/to/app
+```
+
+| Group | Tools and behavior |
 |---|---|
-| JavaScript | Node 24, pnpm, Bun, project-local Expo CLI through `npx`, EAS CLI |
-| iOS | Xcodes + aria2, full stable Xcode if absent, CocoaPods, first-launch components, an available iOS runtime and `Dev Machine iPhone` |
-| Android | Studio, command-line tools, JDK 17, API 36/build-tools 36, NDK 28.2.13676358, platform-tools, emulator, ARM64 Google APIs image |
-| Devices | MiniSim for iOS/Android launch; Expo Orbit for Expo build installation; scrcpy for Android viewing |
-| Slim development | SimSlim for iOS, avdslim for Android; stock `Dev_Machine_API_36` and separate `Dev_Machine_Slim_API_36` |
-| Automation | Maestro for UI flows; Simfleet for device/Metro/build coordination; Baguette for Simfleet iOS streaming on macOS 26+ |
+| `core` | Node 24, real Homebrew, Git/GitHub/search tools, zsh configuration |
+| `mobile` | Xcodes/aria2, full stable Xcode if absent, CocoaPods, first-launch components, iOS runtime and stock iPhone; Studio, JDK 17, API 36/build-tools 36, NDK 28.2, ARM64 Google APIs image and stock AVD; pnpm and EAS CLI |
+| `devices` | MiniSim for iOS/Android launch, Expo Orbit for Expo build installation, scrcpy for Android viewing |
+| `slim` | SimSlim for iOS, avdslim for Android; separate `Dev_Machine_Slim_API_36`; requires `mobile` first |
+| `automation` | Maestro, Bun, Simfleet; Baguette for Simfleet iOS streaming on macOS 26+ |
+
+`all` is an explicit opt-in to every group. `./setup` defaults to previewing
+`core`; applying core never starts mobile installers or Expo Doctor. The Expo
+check only runs when requested. It downloads the diagnostic CLI if needed,
+checks mobile prerequisites and runs Expo Doctor in the chosen app without
+building or changing native projects. Run `./setup doctor GROUP` for a narrower
+prerequisite check.
 
 An existing Xcode install is reused; a full-Xcode selection is preserved. If only
 Command Line Tools are selected, the script selects an installed full Xcode.
-Missing global mise defaults are supplied for Node, Java, pnpm, Bun, EAS and
-Simfleet. Existing mise selections are preserved. Projects can override these.
+Selected groups supply missing global mise defaults: core Node; mobile
+Node/Java/pnpm/EAS; automation Java/Bun/Simfleet. Existing mise selections are preserved. Projects can override these.
 Apple authentication/passwords and outstanding Android/Apple licenses need user
 interaction. Downloads can take considerable time and disk space. Installation
 errors stop bootstrap; rerun after resolving them. `--latest` Xcode requires a
@@ -22,7 +40,7 @@ macOS version supported by that release; use `./setup xcode apply VERSION` to
 install an older project-compatible version before rerunning on an older OS.
 
 No emulator, simulator or fleet server is started by bootstrap. Slim tools are
-installed without changing existing devices. The dedicated slim Android AVD is
+installed without changing existing devices. When the slim group is applied, its dedicated Android AVD is
 tuned at creation; guest slimming happens when launched through avdslim/Simfleet.
 Keep the stock devices for final compatibility checks. Slimming changes available
 services; verify push, StoreKit, links, media and other capabilities your app uses.
@@ -32,7 +50,8 @@ services; verify push, StoreKit, links, media and other capabilities your app us
 Open a new Terminal after bootstrap. From the setup checkout:
 
 ```sh
-./setup doctor
+./setup doctor mobile
+./setup check expo /path/to/app
 ```
 
 For an existing app, install its dependencies using its lockfile/package manager
@@ -43,7 +62,7 @@ npx expo run:ios --device
 npx expo run:android --device
 ```
 
-Choose `Dev Machine iPhone` for iOS. For Android, open MiniSim/Studio and boot
+Choose `Dev Machine iPhone` for iOS. For Android, open Studio (or MiniSim from the devices group) and boot
 `Dev_Machine_API_36` before running the Android command. These commands create
 native projects if missing, build/install the local app and start Metro. Run one
 platform at a time; use the app's documented scripts if it customizes the workflow.
