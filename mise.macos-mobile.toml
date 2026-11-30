@@ -1,0 +1,10 @@
+include = ["mise.macos.toml"]
+
+[bootstrap.packages]
+"brew:watchman" = "latest"
+"brew:aria2" = "latest"
+"brew:xcodes" = "latest"
+"brew-cask:android-studio" = "latest"
+"brew-cask:android-commandlinetools" = "latest"
+
+# No simulator is booted, no Xcode is selected and no licenses are accepted here.
