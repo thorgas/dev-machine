@@ -35,6 +35,7 @@ bash "$ROOT/scripts/install-android.sh" >/dev/null
 grep -Fxq -- "--sdk_root=$ANDROID_HOME" "$CALLS"
 grep -Fxq 'system-images;android-36;google_apis;arm64-v8a' "$CALLS"
 grep -Fxq 'ndk;28.2.13676358' "$CALLS"
+grep -Fxq 'platforms;android-37.0' "$CALLS"
 grep -q '^avdmanager create avd --name Dev_Machine_API_36' "$CALLS"
 ! grep -q '^avdslim' "$CALLS"
 mkdir -p "$tmp/project/scripts"
