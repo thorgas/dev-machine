@@ -251,7 +251,7 @@ class SmokeCheck {
     result.device = { name: this.iosDevice.name, udid };
     if (this.iosDevice.state !== 'Booted') await this.io.run('xcrun', ['simctl','boot',udid]);
     await this.io.run('xcrun', ['simctl','bootstatus',udid,'-b'], { timeout: 300000 });
-    await this.io.run(process.execPath, [this.cli,'run:ios','--device',udid,'--no-bundler','--port',String(this.metroPort)], { cwd: this.project, timeout: 2700000, stream: true, collect: false });
+    await this.io.run(process.execPath, [this.cli,'run:ios','--device',udid,'--port',String(this.metroPort)], { cwd: this.project, timeout: 2700000, stream: true, collect: false });
     await this.io.run('xcrun', ['simctl','terminate',udid,this.bundle], { allowFailure: true });
     this.ready.delete('ios');
     result.launch = await this.text('xcrun', ['simctl','launch',udid,this.bundle]);
@@ -278,7 +278,7 @@ class SmokeCheck {
       await this.io.run('adb', ['-s',this.serial,'reverse',`tcp:${port}`,`tcp:${port}`]);
       this.reversePorts.push(port);
     }
-    await this.io.run(process.execPath, [this.cli,'run:android','--device',this.serial,'--no-bundler','--port',String(this.metroPort)], { cwd: this.project, timeout: 2700000, stream: true, collect: false });
+    await this.io.run(process.execPath, [this.cli,'run:android','--device',this.serial,'--port',String(this.metroPort)], { cwd: this.project, timeout: 2700000, stream: true, collect: false });
     await this.io.run('adb', ['-s',this.serial,'shell','am','force-stop',this.bundle]);
     this.ready.delete('android');
     await this.io.run('adb', ['-s',this.serial,'shell','am','start','-W','-n',`${this.bundle}/.MainActivity`]);

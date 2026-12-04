@@ -97,8 +97,11 @@ test('fresh app verifies installed CLI and both mounted apps, screenshots and is
     assert.ok(report.platforms[platform].mountedAt);
     assert.ok(validPNG(fs.readFileSync(report.platforms[platform].screenshot)));
   }
-  assert.ok(io.calls.some(c => c.includes('run:ios')));
-  assert.ok(io.calls.some(c => c.includes('run:android')));
+  // Expo CLI rejects --no-bundler with --port; --port alone reuses the already-running smoke Metro.
+  for (const run of ['run:ios','run:android']) {
+    const call = io.calls.find(c => c.includes(run));
+    assert.ok(call && call.includes('--port') && !call.includes('--no-bundler'), run);
+  }
   assert.equal(io.calls.filter(c=>c.includes('--remove')).length,2);
   assert.ok(!io.calls.some(c=>c.includes('kill-server')||c.includes('shutdown')||c.includes('-wipe-data')));
   assert.ok(!io.calls.some(c=>c[0]==='emulator'&&c.includes('-avd')), 'reuse selected running AVD');
