@@ -42,7 +42,8 @@ case "$3" in
  runtimes)
   available=true
   if [ "${NO_RUNTIME:-0}" = 1 ] && [ ! -f "$TEST_STATE-runtime" ]; then available=false; fi
-  printf '{"runtimes":[{"identifier":"com.apple.CoreSimulator.SimRuntime.iOS-27-1","version":"27.1","isAvailable":%s}]}\n' "$available" ;;
+  # A device-specific runtime of the same version must not be paired with an unsupported model.
+  printf '{"runtimes":[{"identifier":"com.apple.CoreSimulator.SimRuntime.iOS-27-1-iPhone19-4","version":"27.1","isAvailable":%s,"supportedDeviceTypes":[{"name":"iPhone 19e","identifier":"iphone19e","productFamily":"iPhone"}]},{"identifier":"com.apple.CoreSimulator.SimRuntime.iOS-27-1","version":"27.1","isAvailable":%s,"supportedDeviceTypes":[{"name":"iPhone 11","identifier":"iphone11","productFamily":"iPhone","minRuntimeVersion":851968},{"name":"iPhone 17","identifier":"iphone17","productFamily":"iPhone","minRuntimeVersion":1703936}]}]}\n' "$available" "$available" ;;
  devices)
   if [ -f "$TEST_STATE-device" ]; then echo '{"devices":{"iOS":[{"name":"Dev Machine iPhone","isAvailable":true}]}}'; else echo '{"devices":{}}'; fi ;;
  devicetypes) echo '{"devicetypes":[{"name":"iPhone 17","identifier":"iphone17","minRuntimeVersion":1703936}]}' ;;
@@ -66,7 +67,7 @@ grep -Fxq 'xcodes install --latest --experimental-unxip' "$CALLS"
 grep -Fxq 'xcodes select 27.1' "$CALLS"
 grep -Fxq 'xcodebuild -runFirstLaunch' "$CALLS"
 grep -Fxq 'xcodebuild -downloadPlatform iOS' "$CALLS"
-grep -q 'simctl create Dev Machine iPhone' "$CALLS"
+grep -Fxq 'xcrun simctl create Dev Machine iPhone iphone17 com.apple.CoreSimulator.SimRuntime.iOS-27-1' "$CALLS"
 : > "$CALLS"
 SELECTED=/Applications/Xcode.app/Contents/Developer bash "$ROOT/scripts/install-xcode.sh" >/dev/null
 ! grep -Eq '^xcodes (install |select )|simctl create|downloadPlatform|runFirstLaunch' "$CALLS"

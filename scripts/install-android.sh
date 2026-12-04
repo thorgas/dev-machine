@@ -7,7 +7,7 @@ sdkmanager=${SDKMANAGER:-sdkmanager}
 command -v "$sdkmanager" >/dev/null || { echo 'Missing sdkmanager.' >&2; exit 1; }
 printf 'Review any outstanding Android SDK licenses.\n'
 "$sdkmanager" --sdk_root="$ANDROID_HOME" --licenses
-"$sdkmanager" --sdk_root="$ANDROID_HOME" --install 'cmdline-tools;latest' platform-tools emulator 'platforms;android-36' 'platforms;android-37' 'build-tools;36.0.0' 'ndk;28.2.13676358' 'system-images;android-36;google_apis;arm64-v8a'
+"$sdkmanager" --sdk_root="$ANDROID_HOME" --install 'cmdline-tools;latest' platform-tools emulator 'platforms;android-36' 'platforms;android-37.0' 'build-tools;36.0.0' 'ndk;28.2.13676358' 'system-images;android-36;google_apis;arm64-v8a'
 command -v avdmanager >/dev/null
 existing=$(avdmanager list avd -c)
 if ! printf '%s\n' "$existing" | grep -Fxq Dev_Machine_API_36; then
